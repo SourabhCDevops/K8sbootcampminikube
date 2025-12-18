@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-portal
+  labels:
+    app: student-portal
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: student-portal
+  template:
+    metadata:
+      labels:
+        app: student-portal
+    spec:
+      containers:
+      - name: flask
+        image: student-portal
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
