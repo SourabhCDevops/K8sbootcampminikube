@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: student-portal
+  namespace: stident-portal
   labels:
     app: student-portal
 spec:
@@ -20,3 +21,12 @@ spec:
         imagePullPolicy: Never
         ports:
         - containerPort: 8000
+
+
+        env:
+        - name: DB_LINK
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: DATABASE_URL
+

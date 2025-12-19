@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-nodeport-service
+  namespace: stident-portal
+spec:
+  # The selector determines which Pods this Service targets
+  selector:
+    app: student-portal
+  # Specifies the Service type as NodePort
+  type: NodePort
+  ports:
+    - protocol: TCP
+      # 'port' is the internal cluster IP port (accessible within the cluster)
+      port: 8000
+      # 'targetPort' is the port on the Pod where the application is listening
+      targetPort: 8000
+      # 'nodePort' is the static port exposed on each Node's IP (external access)
+      # If omitted, Kubernetes assigns a random port in the 30000-32767 range
+      nodePort: 30001

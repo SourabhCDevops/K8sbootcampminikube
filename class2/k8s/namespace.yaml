@@ -1,0 +1,7 @@
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: stident-portal
+  labels:
+    name: student-portal
